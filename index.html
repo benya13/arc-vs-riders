@@ -7,7 +7,7 @@
 <meta name="description" content="Защити базу от машин ARC. Шесть локаций кампании и онлайн-дуэли на Стелла Монтис. BenyaPro 2026.">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<title>ARC vs. RIDERS 9.0 — EXTRACTION</title>
+<title>ARC vs. RIDERS 9.1 — EXTRACTION</title>
 <style media="not all and (pointer: coarse) and (orientation: portrait)">
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 :root{--gold:#ffca4e;--ice:#9de9e7;--white:#fff9e9;--edge:#cee6df44;color-scheme:dark}
@@ -990,7 +990,12 @@ main{width:100dvh;height:100vw;position:fixed;top:0;left:100vw;transform:rotate(
 #ui80 .deck80 .pick80:is([data-card80="0"],[data-card80="2"],[data-card80="5"],[data-card80="11"],[data-card80="13"]) .name90{transform:scaleX(.86)}
 #ui80 .deck80 .pick80[data-card80="27"] .name90{transform:scaleX(.73)}
 #ui80 .deck80 .pick80 .hotkey{color:#eef6ff99}#identity90{position:absolute;right:max(10%,68px);top:4%;max-width:24%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#041521dc;border:1px solid #90e5fb77;border-left:3px solid #67d8ed;color:#fff4d4;padding:.6em .92em;font:700 max(11px,calc(1.22 * var(--u))) "Segoe UI",sans-serif}.attendance90{padding:.4em .7em;background:#122833;color:#c1dae1;text-align:center;font-size:.95em}.attendance90 b{color:#ffce65}</style>
-</head>
+<style>
+#menu .nav.campaign80{font-size:calc(1.24 * var(--u));gap:.54em;padding-inline:.88em;letter-spacing:.01em}
+.medals .head91{grid-column:1/-1;margin:.55em 0 .15em;line-height:1.4;color:#c4d7df;text-align:left;font-size:.92em}
+.medals h3.head91,.medals .head91 h3{color:#ffda81;text-align:left;letter-spacing:.04em;font-size:1.07em;margin:.48em 0 .15em}
+.won91{color:#ffdb83;text-align:center;margin:.6em auto;line-height:1.45}
+</style></head>
 <body>
 <main>
 <section id="boot81" aria-label="Загрузка игры" role="status">
@@ -1041,7 +1046,7 @@ canvas[data-id]{background-size:contain;background-position:center;background-re
 <div class="rail81" role="progressbar" aria-label="Готовность" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="fill81"></i></div>
 <div id="tip81">Плюшкин приносит 25 монет каждые 10 секунд. Мажор — вдвое больше.</div>
 <div class="actions81"><button id="back81" hidden>В меню</button><button id="retry81" hidden>Повторить</button></div></div>
-<footer><span>BenyaPro 2026</span><b>ARC vs. RIDERS &nbsp; / &nbsp; 9.0</b></footer>
+<footer><span>BenyaPro 2026</span><b>ARC vs. RIDERS &nbsp; / &nbsp; 9.1</b></footer>
 </section>
 
 <script>const loader81=(()=>{
@@ -1494,7 +1499,7 @@ function parseCard(a){
   if(!w||!Number.isInteger(w.ms)||w.ms<[181,181,201,220,230,240][i%6]*1000||w.ms>86400000||!Number.isInteger(w.left)||w.left<0||w.left>5)throw Error('result');
   return {ms:w.ms,left:w.left}
  });
- if(!Number.isInteger(a.badges)||a.badges<0||a.badges>1023||a.badges>=511&&a.badges!==1023)throw Error('badges');return {id:a.id,game:boardVersion,name:nick(a.name),wins,badges:a.badges}
+ if(!Number.isInteger(a.badges)||a.badges<0||a.badges>1023||a.badges>=511&&a.badges!==1023)throw Error('badges');return {id:a.id,game:boardVersion,name:nick(a.name),wins,badges:a.badges,mastery:Number.isInteger(a.mastery)?a.mastery&262143:0}
 }
 function openProfile(){
  try{return parseCard(read('pilot70',null))}catch{
@@ -1518,17 +1523,85 @@ const badges=[
  ['Сапёр','Уничтожь 15 машин минами за один рейд.',1,'M3 16Q12 6 21 16V19H3ZM12 3V8M4 5L7 9M20 5L17 9'],
  ['Рейдер Speranza','Пройди все шесть карт днём.',0,paths.sun],
  ['Гроза небес','Сбей 30 крупных воздушных целей за всё время.',0,'M2 12H7M17 12H22M12 2V7M12 17V22M20 12A8 8 0 1 1 4 12A8 8 0 1 1 20 12M11 12H13'],
- ['Легенда ARC','Получи все остальные достижения.',2,'M2 6L7 11L12 3L17 11L22 6L19 18H5ZM6 21H18']
+ ['Легенда ARC','Собери девять базовых достижений кампании.',2,'M2 6L7 11L12 3L17 11L22 6L19 18H5ZM6 21H18']
 ];
+// Campaign specialists and online-only duel awards. The first ten bits stay compatible with 9.0.
+const solo91=[1,9,4,5,10,7];
+badges.push(
+ ['Кузнец победы','Выиграй рейд только с «Наковальней».',1,'M2 6H22L18 11H14V15L18 19H6L10 15V11H6Z'],
+ ['Кирка решает','Выиграй рейд только с кирками.',2,'M4 20L17 5M6 5Q16 1 21 15L15 9L12 7Z'],
+ ['Ледниковый период','Выиграй рейд только с «Беттиной».',1,'M12 2V22M3 7L21 17M3 17L21 7M9 4L12 7L15 4M9 20L12 17L15 20'],
+ ['Двойной ритм','Выиграй рейд только с «Арпеджио».',1,'M4 5L11 12L4 19M12 5L19 12L12 19'],
+ ['Жаркая смена','Выиграй рейд только с «Канто».',1,'M13 2Q22 13 17 19Q12 24 6 18Q3 14 8 8L10 12Z'],
+ ['Сквозь строй','Выиграй рейд только с «Афелием».',1,'M3 12H21M16 7L21 12L16 17M5 5V19M10 5V19'],
+ ['Ночная смена','Выиграй ночной рейд, сохранив все пять турелей.',2,paths.moon],
+ ['На волоске','Выиграй рейд с одной оставшейся турелью.',1,'M12 3V15M12 19V21M5 20V4H19V20'],
+ ['Без единого взрыва','Выиграй без установки мин и «Дедлайна».',0,'M2 2L22 22M5 10Q0 20 12 21M19 15Q22 7 13 6L15 2'],
+ ['Две линии обороны','Победи, занимая только две крайние левые колонки.',1,'M4 3H10V21H4ZM14 3H20V21H14Z'],
+ ['Скромный бюджет','Выиграй, потратив не больше 1 500 монет за рейд.',1,'M3 6H19V19H3ZM19 10H12V15H21V10ZM3 6L15 2'],
+ ['Полный комплект','Получи все шесть наград за один тип бойцов.',2,'M12 2L21 7V17L12 22L3 17V7ZM3 7L12 13L21 7M12 13V22'],
+ ['Первая дуэль','Одержи первую победу в сетевой дуэли.',0,'M4 3L20 19M20 3L4 19M3 13L10 20M14 20L21 13'],
+ ['Крепость','Победи, сохранив все пять лифтов.',1,'M3 20V5H7V9H10V5H14V9H17V5H21V20H3ZM10 20V15H14V20'],
+ ['Хозяин центра','Одновременно удерживай три или больше точек.',1,'M2 9H7V15H2ZM10 9H15V15H10ZM18 9H23V15H18Z'],
+ ['Элита','Доведи одного рейдера до трёх звёзд за матч.',2,'M12 2L15 9H22L17 14L19 21L12 17L5 21L7 14L2 9H9Z'],
+ ['Без билета','Эвакуируй своего рейдера через лифт противника.',2,'M14 3H4V21H14M9 12H22L17 7M22 12L17 17'],
+ ['Спасатель','Подними троих бойцов за дуэль. Засчитываются медик и ручное оживление.',1,'M9 3H15V9H21V15H15V21H9V15H3V9H9Z']
+);
+function duelAwards91(s,side,result){
+ if(!s||s.practice||!['0','1','draw'].includes(result))return [];
+ const f=s.feats[side],won=result===String(side),earned=[];
+ [won,won&&s.lifts[side].every(hp=>hp>0),f.three,f.elite,f.stolen,f.revives>=3].forEach((ok,j)=>{
+  const id=22+j;
+  if(ok&&!hasBadge(id)){me.mastery=(me.mastery||0)|(1<<(id-10));earned.push(id)}
+ });
+ if(earned.length){write('pilot70',me);queue73()}
+ return earned
+}
+function campaignAwards91(){
+ const a=game.challenge91;
+ const left=game.turrets.filter(n=>n===-1).length;
+ if(night&&left===5)earn(16);
+ if(left===1)earn(17);
+ // A raid saved before placement history existed cannot prove a restricted loadout.
+ if(!a||!a.placed)return;
+ const spec=solo91.indexOf(a.only);
+ if(spec!==-1&&!a.explosive)earn(10+spec);
+ if(!a.explosive)earn(18);
+ if(a.rear)earn(19);
+ if(a.spent<=1500)earn(20);
+ if((me.mastery&63)===63)earn(21)
+}
+function track91(id,col,cost){
+ const a=game.challenge91;if(!a)return;
+ a.placed++;a.spent+=cost;
+ if(col>1)a.rear=false;
+ if(id===3||id===6)a.explosive=true;
+ else if(![0,2,8,12].includes(id))a.only=a.only===null||a.only===id?id:-1
+}
+function heading91(i){
+ if(i===0)return '<h3 class="head91">PvE · Кампания</h3>';
+ if(i===10)return '<div class="head91"><h3>PvE · Один тип бойцов</h3>На любой карте. Можно ставить обоих петухов, баррикады и приманки. Другие бойцы, мины и «Дедлайн» отменяют испытание даже после удаления.</div>';
+ if(i===16)return '<h3 class="head91">PvE · Особые условия</h3>';
+ if(i===22)return '<div class="head91"><h3>PvP · Стелла Монтис</h3>Награды выдаются в конце сетевого матча. Тренировки и отменённые дуэли не учитываются.</div>';
+ return ''
+}
+let galleryTab91=0;
+function tabs91(){
+ return '<div class="tabs73 tabs91">'+['Кампания','Испытания','PvP'].map((label,i)=>{
+  const start=[0,10,22][i],total=[10,12,6][i];
+  let n=0;for(let j=start;j<start+total;j++)if(hasBadge(j))n++;
+  return '<button data-act="awardsTab'+i+'" aria-pressed="'+(i===galleryTab91)+'">'+label+' · '+n+'/'+total+'</button>'
+ }).join('')+'</div>'
+}
 const progress7=read('badges',{peak:0,mines:0,air:0,runs:{}});
-const hasBadge=i=>!!(me.badges&(1<<i));
-const badgeCount=p=>(p.badges||0).toString(2).split('1').length-1;
+const hasBadge=i=>i<10?!!(me.badges&(1<<i)):!!(me.mastery&(1<<(i-10)));
+const pop91=n=>(n||0).toString(2).split('1').length-1,badgeCount=p=>pop91(p.badges)+pop91(p.mastery);
 function badgeIcon(i){
  return '<svg viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" fill-opacity=".09" d="M20 1L38 11V32L20 43L2 32V11Z"/><path transform="translate(8 10)" d="'+badges[i][3]+'"/></svg>'
 }
 function earn(i){
  if(hasBadge(i))return;
- me.badges|=1<<i;game.medals.push(i);write('pilot70',me);
+ if(i<10)me.badges|=1<<i;else me.mastery=(me.mastery||0)|(1<<(i-10));game.medals.push(i);write('pilot70',me);
  if(mode==='battle'||mode==='win'){game.toast={i,end:game.t+3.1};[550,825,1100].forEach((f,j)=>tone(f,f,.24,.08,'sine',j*.085))}
  if(i!==9&&me.badges===511)earn(9)
 }
@@ -1557,10 +1630,10 @@ function missionAwards(){
 }
 function gallery(){
  const count=badgeCount(me);
- const scores={1:[progress7.peak,3000],4:[archives[1].wins.filter(Boolean).length,6],6:[progress7.mines,15],7:[archives[0].wins.filter(Boolean).length,6],8:[progress7.air,30],9:[Math.min(9,count),9]};
- return '<div class="summary7">'+esc(me.name)+' <strong>'+count+' / 10</strong></div><div class="medals">'+badges.map(([name,desc,r],i)=>{
-  const done=hasBadge(i),s=scores[i];
-  return '<article class="award r'+r+(done?' earned':'')+'">'+badgeIcon(i)+'<div><small>'+['Редкое','Эпическое','Легендарное'][r]+' · '+(done?'✓ Получено':s?Math.min(...s)+' / '+s[1]:'Не получено')+'</small><strong>'+name+'</strong>'+desc+'</div></article>'
+ const scores={1:[progress7.peak,3000],4:[archives[1].wins.filter(Boolean).length,6],6:[progress7.mines,15],7:[archives[0].wins.filter(Boolean).length,6],8:[progress7.air,30],9:[pop91(me.badges&511),9],21:[pop91(me.mastery&63),6]};
+ return '<div class="summary7">'+esc(me.name)+' <strong>'+count+' / '+badges.length+'</strong></div>'+tabs91()+'<div class="medals">'+badges.map(([name,desc,r],i)=>{
+  if((i<10?0:i<22?1:2)!==galleryTab91)return '';const done=hasBadge(i),s=scores[i];
+  return heading91(i)+'<article class="award r'+r+(done?' earned':'')+'">'+badgeIcon(i)+'<div><small>'+['Редкое','Эпическое','Легендарное'][r]+' · '+(done?'✓ Получено':s?Math.min(...s)+' / '+s[1]:'Не получено')+'</small><strong>'+name+'</strong>'+desc+'</div></article>'
  }).join('')+'</div>'
 }
 function notifyBadge(g){
@@ -1589,13 +1662,13 @@ function standings(map){
 function scoreRows(){
  const list=standings(rankMap),all=rankMap===-1;
  const head='<thead><tr><th>№</th><th>Рейдер</th>'+(all?'<th>Карты</th>':'')+'<th>Турели</th><th>Время</th></tr></thead>';
- const body=list.map(r=>'<tr class="'+(r.id===me.id?'mine':'')+'"><td>'+r.rank+'</td><td>'+esc(r.name)+' <small class="tally" title="Достижения">'+ic('medal')+r.trophies+'/10</small>'+(r.id===me.id?' <small>ВЫ</small>':'')+'</td>'+(all?'<td>'+r.count+' / 6</td>':'')+'<td>'+r.left+' / '+(5*r.count)+'</td><td>'+fmt(r.ms/1000)+','+String(r.ms%1000).padStart(3,'0')+'</td></tr>').join('');
+ const body=list.map(r=>'<tr class="'+(r.id===me.id?'mine':'')+'"><td>'+r.rank+'</td><td>'+esc(r.name)+' <small class="tally" title="Достижения">'+ic('medal')+r.trophies+'/'+badges.length+'</small>'+(r.id===me.id?' <small>ВЫ</small>':'')+'</td>'+(all?'<td>'+r.count+' / 6</td>':'')+'<td>'+r.left+' / '+(5*r.count)+'</td><td>'+fmt(r.ms/1000)+','+String(r.ms%1000).padStart(3,'0')+'</td></tr>').join('');
  return '<div class="rankScroll"><table>'+head+'<tbody>'+body+'</tbody></table>'+(!list.length?'<div class="waiting">'+ic('cup')+(all?'Здесь появятся первые победы':'На этой карте ещё нет побед')+'</div>':'')+'</div><p class="rules">'+(all?'Выше тот, кто прошёл больше карт. При равенстве сравниваем оставшиеся турели, затем суммарное время. Учитываем лучшую победу на каждой карте.':'Побеждает тот, кто сохранил больше турелей. При равенстве выигрывает самый быстрый рейд.')+'</p>'
 }
 function rankPanel(){
  return '<section class="ranking"><div class="nickRow"><span>Мой ник</span><input type="text" maxlength="20" id="nickname" aria-label="Мой ник" value="'+esc(me.name)+'" autocomplete="off">'+button('nameSave','Сохранить','','action')+'</div>'+
  '<div id="rankToggle">'+switcher(rankNight,'rank')+'</div><select aria-label="Таблица" id="rankMap"><option value="-1">Общий зачёт</option>'+names.map((n,i)=>'<option value="'+i+'" '+(rankMap===i?'selected':'')+'>0'+(i+1)+'  /  '+n+'</option>').join('')+'</select><div id="standings">'+scoreRows()+'</div>'+
- '<div class="sharing"><h3>Сравнить с друзьями</h3><p>Отправь другу свой файл или код. Добавь его результат у себя. Значок рядом с ником показывает число достижений. Обмен ручной между игроками версий 7.0–9.0. Повторная загрузка сохранит лучшие победы.</p>'+
+ '<div class="sharing"><h3>Сравнить с друзьями</h3><p>Отправь другу свой файл или код. Добавь его результат у себя. Значок рядом с ником показывает число достижений. Обмен ручной между игроками версий 7.0–9.1. Повторная загрузка сохранит лучшие победы.</p>'+
  '<div class="rankActions">'+button('exportRank','Мой файл','download','action primary')+button('importRank','Загрузить файл','exit')+'</div>'+
  '<input type="file" hidden id="rankFile" accept=".json,application/json" multiple>'+
  '<details><summary>Обмен кодом в чате</summary><textarea id="rankText" spellcheck="false" maxlength="4096" placeholder="Вставь код друга сюда" aria-label="Код результата"></textarea><div class="rankActions">'+button('makeCode','Мой код')+button('takeCode','Добавить код')+'</div></details></div>'+
@@ -1619,8 +1692,8 @@ function shareRank(){
 function mergeCard(data){
  const p=parseCard(data),old=friends.get(p.id);
  if(p.id===me.id)return 'Это твой результат.';
- if(!p.wins.some(Boolean)&&!p.badges)return 'У этого игрока пока нет побед.';
- if(old){p.badges|=old.badges;if((p.badges&511)===511)p.badges=1023}if(old)p.wins=p.wins.map((w,i)=>better(w,old.wins[i])?w:old.wins[i]);
+ if(!p.wins.some(Boolean)&&!badgeCount(p))return 'У этого игрока пока нет побед.';
+ if(old){p.mastery=(p.mastery||0)|(old.mastery||0);p.badges|=old.badges;if((p.badges&511)===511)p.badges=1023}if(old)p.wins=p.wins.map((w,i)=>better(w,old.wins[i])?w:old.wins[i]);
  friends.set(p.id,p);write('friends70',[...friends.values()]);
  if($('standings'))$('standings').innerHTML=scoreRows();
  return (old?'Обновлено — ':'Добавлен игрок — ')+p.name
@@ -1638,7 +1711,7 @@ function loadCode(){
   if(!text.startsWith('ARC70-')||text.length>4096)throw Error('code');
   const data=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(text.slice(6)),c=>c.charCodeAt(0)));
   rankStatus(mergeCard(JSON.parse(data)))
- }catch{rankStatus('Не удалось прочитать код. Скопируй его целиком из версий 7.0–9.0.')}
+ }catch{rankStatus('Не удалось прочитать код. Скопируй его целиком из версий 7.0–9.1.')}
 }
 $('panel').addEventListener('change',async e=>{
  if(e.target.id==='rankMap'){rankMap=Number(e.target.value);$('standings').innerHTML=scoreRows()}
@@ -1705,7 +1778,7 @@ function endSummary(){
  (session73.enabled?'<p class="post73" id="post73">'+esc(state73())+'</p>':'')
 }
 // Публикуется только сводка. Приватный ключ устройства не входит в файл обмена.
-const localCard=()=>({id:session73.id||'here',name:session73.name||me.name,badges:me.badges,stats:totals73.stats,rev:session73.rev||1});
+const localCard=()=>({id:session73.id||'here',name:session73.name||me.name,badges:me.badges,mastery:me.mastery||0,stats:totals73.stats,rev:session73.rev||1});
 function state73(){
  if(!storageOK)return 'Сохранение в этом браузере отключено';
  if(session73.taken)return 'Ник занят. Выбери другой в разделе «Онлайн-рейтинг».';
@@ -1908,7 +1981,7 @@ function refresh73(){
  rows.forEach((r,i)=>r.place=position(i));
  const head=boss?['Время','Карта','Побеждено']:kills?['АРКи','Рейды','За рейд']:['Очки','Победы','Медали'];
  let h=rows.map(r=>{
-  const at=r.locations[j],data=boss?[duration73(r.time),names[at%6]+(at>=6?' · Ночь':' · День'),r.k[boss73]]:kills?[r.count,r.runs,(r.count/r.runs).toFixed(1)]:[r.points,r.wins,r.badges+'/10'];
+  const at=r.locations[j],data=boss?[duration73(r.time),names[at%6]+(at>=6?' · Ночь':' · День'),r.k[boss73]]:kills?[r.count,r.runs,(r.count/r.runs).toFixed(1)]:[r.points,r.wins,r.badges+'/'+badges.length];
   return '<tr class="'+(r.me?'mine':'')+'"><td>'+r.place+'</td><td><button class="row73" data-player="'+esc(r.id)+'" aria-label="Статистика '+esc(r.name)+'">'+esc(r.name)+(r.me?' <small>ВЫ</small>':'')+' ›</button></td>'+data.map((v,i)=>'<td class="d'+i+'">'+v+'</td>').join('')+'</tr>'
  }).join('');
  h+=guestRows90();
@@ -1932,7 +2005,7 @@ function leagueAction(id){
   case 'skip73':skip73();break;
   case 'edit73':case 'cancelEdit73':editing73=id==='edit73';drawPilot73();break;
   case 'next90':case 'prev90':void audience90(Math.max(0,page90+(id==='next90'?1:-1)));break;
-  case 'reload73':void post73();void fetch73(true);break;
+  case 'awardsTab0':case 'awardsTab1':case 'awardsTab2':galleryTab91=Number(id.at(-1));show('medals');break;case 'reload73':void post73();void fetch73(true);break;
   case 'collapse73':selected73='';refresh73();break;
   default:return false
  }
@@ -2592,7 +2665,7 @@ function daySchedule(){
  return plan;
 }
 function fresh(){
- return {version:1,level,night,events:eventPlan(),farm:false,mines:0,run:crypto.getRandomValues(new Uint32Array(2)).join("-"),airKills:0,medals:[],drops:[],plates:[],flights:[],zones:[],lines:[],rockets:[],t:0,money:100,wave:1,plan:schedule(),index:0,kills:0,earned:0,skyAt:3,cd:units.map(()=>0),units:[],bots:[],bullets:[],coins:[],turrets:[-1,-1,-1,-1,-1],scars:[],warnings:0};
+ return {version:1,level,night,events:eventPlan(),farm:false,challenge91:{only:null,spent:0,placed:0,explosive:false,rear:true},mines:0,run:crypto.getRandomValues(new Uint32Array(2)).join("-"),airKills:0,medals:[],drops:[],plates:[],flights:[],zones:[],lines:[],rockets:[],t:0,money:100,wave:1,plan:schedule(),index:0,kills:0,earned:0,skyAt:3,cd:units.map(()=>0),units:[],bots:[],bullets:[],coins:[],turrets:[-1,-1,-1,-1,-1],scars:[],warnings:0};
 }
 let dust=[],floats=[],shake=0,note='',noteEnd=0,alarm=false,lastSave=0;
 let Y=244,H=101;
@@ -2607,7 +2680,7 @@ function start(resume=false){
  }
  stopCalls();
  introPending=mode==='home'&&!themePlayer&&!opts.mute&&opts.music>0&&!unavailable.has('home');
- document.title='ARC vs. RIDERS 9.0 — STELLA MONTIS — '+names[level]+(night?' · Ночь':'');
+ document.title='ARC vs. RIDERS 9.1 — STELLA MONTIS — '+names[level]+(night?' · Ночь':'');
  game=resume&&saved?structuredClone(saved):fresh();game.arcLog??=raidLog();
  game.cd=units.map((u,i)=>game.cd[i]||0);game.level=level;game.lines=[];mode='battle';syncTheme();
  Y=level===PENDOLA?329:level>=2?294:244;H=(749-Y)/5;
@@ -2624,7 +2697,7 @@ function finish(won){
  if(game.closed73)return;
  stopCalls();
  mode=won?'win':'loss';saved=saves[level]=null;write(slot('raid'),null);if(won){wins[level]=Math.max(wins[level],game.kills);write(slot('best'),wins[level])}
- if(won){recordWin();missionAwards()}
+ if(won){recordWin();missionAwards();campaignAwards91()}
  afterRaid(won);
  syncTheme();if(!resultBuffer||!opts.music)fx(mode);show(mode)
 }
@@ -2678,7 +2751,7 @@ function place(c,r){
  if(u){say('Клетка занята',1.3);return}
  let id=pick,[,,cd,hp]=units[id],price=priceFor(id);
  if(game.money<price||game.cd[id]>0)return;
- if(id===0||id===MAJOR)game.farm=true;game.money-=price;game.cd[id]=cd;
+ track91(id,c,price);if(id===0||id===MAJOR)game.farm=true;game.money-=price;game.cd[id]=cd;
  game.serial=(game.serial||0)+1;game.units.push({uid:game.serial,id,c,r,hp,age:0,cycle:(id===0||id===MAJOR)?10:.1,second:0,flash:0,recoil:0});
  spark(cx(c+.5),cy(r)+30,'#ddd0a2',12);fx('place');pick=-1;note='';
 }
@@ -5206,13 +5279,13 @@ function toolbar(){
  $('tools').innerHTML=square('mute',opts.mute?'Включить звук':'Выключить звук',opts.mute?'mute':'sound')+(document.fullscreenEnabled?square('full','На весь экран','full'):'')
 }
 function home(){
- document.body.classList.toggle('night',night);document.title='ARC vs. RIDERS 9.0 — STELLA MONTIS — Выбор уровня';mode='home';game=null;hidePanel();$('play').hidden=true;
+ document.body.classList.toggle('night',night);document.title='ARC vs. RIDERS 9.1 — STELLA MONTIS — Выбор уровня';mode='home';game=null;hidePanel();$('play').hidden=true;
  $('home').hidden=$('air').hidden=$('cover').hidden=$('dim').hidden=false;
  $('nav').innerHTML=(saved?button('continue','Продолжить','play','nav primary'):'')+
  button('new',saved?'Новый рейд':night?'Ночной рейд':'Начать рейд',saved?'restart':'play',saved?'nav':'nav primary')+
- button('duel','PvP · Стелла Монтис','play','nav duelEntry')+button('map','Кампания (выбор уровня)','map','nav campaign80')+button('medals','Достижения','medal','nav')+button('ranks','Онлайн-рейтинг','cup','nav')+button('book','Энциклопедия','book','nav')+
+ button('duel','PvP · Стелла Монтис','play','nav duelEntry')+button('map','PvE · Кампания (выбор уровня)','map','nav campaign80')+button('medals','Достижения','medal','nav')+button('ranks','Онлайн-рейтинг','cup','nav')+button('book','Энциклопедия','book','nav')+
  button('settings','Настройки','gear','nav');
- $('location').innerHTML=ic(night?'moon':'pin')+'<div style="text-align:left"><span class="micro">Локация 0'+(level+1)+' &nbsp; · &nbsp; v9.0'+(night?' · Ночь':'')+(wins[level]?' &nbsp; ✓ Пройдена':'')+'</span>'+names[level]+'</div>';
+ $('location').innerHTML=ic(night?'moon':'pin')+'<div style="text-align:left"><span class="micro">Локация 0'+(level+1)+' &nbsp; · &nbsp; v9.1'+(night?' · Ночь':'')+(wins[level]?' &nbsp; ✓ Пройдена':'')+'</span>'+names[level]+'</div>';
  $('location').dataset.act='map';toolbar();unlock(true)
 }
 function makeCards(){
@@ -5322,7 +5395,7 @@ function show(page){
   title='Начать заново?';body='<p>Рейд «'+names[level]+'» будет заменён. С начала боя прошло '+fmt(saved.t)+'.</p>'+mainAction('confirm','Начать заново','restart')+button('close','Отмена');break;
  case 'win':case 'loss':
   const won=page==='win';title=won?'Победа':'Поражение';
-  body='<h3>'+names[level]+(night?' · Ночь':'')+'</h3><p>'+(won?(level===5?'Фрегат сбит. Все три волны отбиты. Пендола под защитой.':level===4?'Матриарх уничтожен. Синие ворота под защитой.':level===3?'Королева уничтожена. Космопорт под защитой.':level===2?'Налёт отражён. Бурные потоки под контролем.':level?'Все три волны отбиты. Площадь под защитой.':'Все три волны отбиты. Дамба под защитой.'):game.vaporBreach?'Вапарайзер прорвался по дорожке без турели. Усиль ПВО.':game.breach?'Ракетчик прорвался по дорожке без турели. Усиль ПВО до начала налёта.':'Машина прорвалась за линию обороны. Попробуй поставить баррикады перед рейдерами.')+'</p><p>Время &nbsp; <b>'+fmt(game.t)+'</b><br>Уничтожено машин &nbsp; <b>'+game.kills+'</b><br>Собрано монет &nbsp; <b>'+game.earned+'</b><br>Осталось турелей &nbsp; <b>'+game.turrets.filter(t=>t===-1).length+' / 5</b></p>'+(won?'<div class=record>'+esc(me.name)+' · '+(game.record?'Личный рекорд':'Победа учтена')+'</div>':'')+(game.medals.length?'<p class="justWon">'+game.medals.map(i=>'✦ '+badges[i][0]).join(' · ')+'</p>':'')+endSummary()+button('medals','Достижения · '+badgeCount(me)+' / 10','medal')+button('ranks','Онлайн-рейтинг','cup')+(won&&level<5?mainAction(mapKeys[level+1],'Далее · '+names[level+1],'play'):'')+button('confirm','Играть снова','restart',won&&level<5?'action':'action primary')+button('menu','В главное меню','back');break;
+  body='<h3>'+names[level]+(night?' · Ночь':'')+'</h3><p>'+(won?(level===5?'Фрегат сбит. Все три волны отбиты. Пендола под защитой.':level===4?'Матриарх уничтожен. Синие ворота под защитой.':level===3?'Королева уничтожена. Космопорт под защитой.':level===2?'Налёт отражён. Бурные потоки под контролем.':level?'Все три волны отбиты. Площадь под защитой.':'Все три волны отбиты. Дамба под защитой.'):game.vaporBreach?'Вапарайзер прорвался по дорожке без турели. Усиль ПВО.':game.breach?'Ракетчик прорвался по дорожке без турели. Усиль ПВО до начала налёта.':'Машина прорвалась за линию обороны. Попробуй поставить баррикады перед рейдерами.')+'</p><p>Время &nbsp; <b>'+fmt(game.t)+'</b><br>Уничтожено машин &nbsp; <b>'+game.kills+'</b><br>Собрано монет &nbsp; <b>'+game.earned+'</b><br>Осталось турелей &nbsp; <b>'+game.turrets.filter(t=>t===-1).length+' / 5</b></p>'+(won?'<div class=record>'+esc(me.name)+' · '+(game.record?'Личный рекорд':'Победа учтена')+'</div>':'')+(game.medals.length?'<p class="justWon">'+game.medals.map(i=>'✦ '+badges[i][0]).join(' · ')+'</p>':'')+endSummary()+button('medals','Достижения · '+badgeCount(me)+' / '+badges.length,'medal')+button('ranks','Онлайн-рейтинг','cup')+(won&&level<5?mainAction(mapKeys[level+1],'Далее · '+names[level+1],'play'):'')+button('confirm','Играть снова','restart',won&&level<5?'action':'action primary')+button('menu','В главное меню','back');break;
  }
  panel.className=page==='map'?'mapPanel':['book','guide','ranks','medals','league'].includes(page)?'wide':'';
  panel.innerHTML='<div class="title"><h2 id="heading">'+title+'</h2><button class="close" aria-label="Закрыть" data-act="close">'+ic('close')+'</button></div>'+body;
@@ -5337,7 +5410,7 @@ const liftHP82=750,stars90=['Новобранец','Опытный','Ветер�
 const duelUnits90={...units,26:['Медик',150,12,135],27:['Щитоносец',200,12,360],28:['Инженер',125,10,130]};
 const stellaBounty=[25,40,50,80,0,175,200,60];
 function duelEngine(seed,practice=false){
- const s={t:0,smoke:[],reserve:[[],[]],gates:[0,1].map(()=>Array.from({length:5},()=>({open:0,close:0,ready:0}))),points:Array.from({length:5},()=>({owner:-1,taker:-1,count:0,away:0,paid:0,blocked:false})),lifts:[0,1].map(()=>Array(5).fill(liftHP82)),get hp(){return this.lifts.map(row=>row.reduce((a,b)=>a+b,0))},cash:[200,200],cd:[Array(31).fill(0),Array(31).fill(0)],objects:[],effects:[],notices:[],kills:[0,0],ix:0,uid:0,result:null,practice};
+ const s={t:0,feats:[0,1].map(()=>({three:false,elite:false,stolen:false,revives:0})),smoke:[],reserve:[[],[]],gates:[0,1].map(()=>Array.from({length:5},()=>({open:0,close:0,ready:0}))),points:Array.from({length:5},()=>({owner:-1,taker:-1,count:0,away:0,paid:0,blocked:false})),lifts:[0,1].map(()=>Array(5).fill(liftHP82)),get hp(){return this.lifts.map(row=>row.reduce((a,b)=>a+b,0))},cash:[200,200],cd:[Array(31).fill(0),Array(31).fill(0)],objects:[],effects:[],notices:[],kills:[0,0],ix:0,uid:0,result:null,practice};
  const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)};
  const waves=[];let at=300;
  while(at<7200){
@@ -5345,8 +5418,8 @@ function duelEngine(seed,practice=false){
   waves.push({at,lane:rnd(5),kind:at>=1800&&num%3===0?(num%6===0?6:5):[0,1,2,3,7][rnd(5)]});
   if(at>3600&&num%2===0)waves.push({at:at+25,lane:(waves.at(-1).lane+2)%5,kind:[0,2,3,7][rnd(4)]});at+=300+rnd(at>=4800?31:151)
  }
- const mobile=[1,4,5,7,9,10,26,27,28],aa=[11,13];
- const range=[0,2500,0,0,2250,2000,0,3000,0,700,1800,16000,0,16000];
+ const mobile=[1,4,5,7,9,10,11,13,26,27,28],aa=[11,13];
+ const range=[0,5000,0,0,4500,4000,0,6000,0,700,3600,16000,0,16000];
  const dmg=[0,24,0,0,27,48,0,68,0,95,9,85,0,155],reload=[0,13,0,0,16,12,0,30,0,11,4,15,0,14];
  range[26]=range[28]=1500;range[27]=750;
  dmg[26]=24;dmg[27]=19;dmg[28]=30;reload[26]=25;reload[27]=14;reload[28]=30;
@@ -5363,17 +5436,32 @@ function duelEngine(seed,practice=false){
   }
   s.objects.push(u);effect('spawn',u);return u
  }
- function fighter(u){return u&&!u.arc&&(mobile.includes(u.id)||aa.includes(u.id))}
+ function fighter(u){return u&&!u.arc&&(mobile.includes(u.id))}
  function trooper(side,ref){return s.objects.find(u=>u.side===side&&u.uid===ref&&fighter(u))}
- function evac(u){return u.trip>s.t&&s.lifts[u.side][u.r]>0}
+ // The exact centre belongs to each defender until they cross it.
+ function half(x,side){return x===6500?side:Number(x>6500)}
+ function evac(u){return u.trip>s.t&&s.lifts[u.exitSide][u.r]>0}
+ function runSpeed(u){return u.id===9?102:72}
+ function runTicks(u,door){
+  return Math.ceil(Math.max(0,Math.abs(u.x-door*13000)-134)/runSpeed(u))+1
+ }
+ function crew(side,r){
+  return s.objects.filter(v=>v.r===r&&v.side===side&&fighter(v)&&half(v.x,side)===side&&!evac(v)&&(v.hp>0||v.ko>s.t))
+ }
+ function board(v,door){
+  v.exitSide=door;v.trip=s.gates[door][v.r].close;v.wrap=0;v.order=17
+ }
  function power(u){return Math.round(dmg[u.id]*[1,1.1,1.25,1.45][u.rank])}
  function heal(u,k){u.hp=Math.min(u.max,u.hp+Math.ceil(u.max*k));effect('heal',u)}
  function extract(u){
   const rank=Math.min(3,u.rank+1),{uid,id,revived,frags,hunts,flags,runs,original}=u;
-  s.reserve[u.side].push({uid,id,rank,spent:u.spent,revived,frags,hunts,flags,runs:runs+1,original,max:Math.round(original*[1,1.15,1.3,1.5][rank]),ready:s.t+150});
+  if(rank===3)s.feats[u.side].elite=true;
+  if(u.exitSide!==u.side)s.feats[u.side].stolen=true;
+  s.reserve[u.side].push({uid,id,rank,defibAt:u.defibAt||0,revived,frags,hunts,flags,runs:runs+1,original,max:Math.round(original*[1,1.15,1.3,1.5][rank]),ready:s.t+150});
   u.hp=0;u.ko=0;effect('heal',u);note(duelUnits90[id][0]+' · '+stars90[rank]+' · В резерве через 15 с',u.side)
  }
  function revive(u){
+  s.feats[u.side].revives++;
   u.revived=true;u.ko=0;u.safe=s.t+15;u.burn=u.ice=0;u.order=17;heal(u,.6)
  }
  // Each support cycle can affect just one ally. Do not stack repairs in the same interval.
@@ -5381,10 +5469,10 @@ function duelEngine(seed,practice=false){
   if(u.hp<=0||evac(u))return;
   const {r,x,id,side}=u,t=s.t,med=id===26;
   const close=v=>v.side===side&&v!==u&&Math.abs(v.r-r)<=1&&Math.abs(v.x-x)<=range[id];
-  if(med&&!u.spent&&t>=u.born+3){
+  if(med&&!(u.defibAt>t)&&t>=u.born+3){
    const down=s.objects.filter(a=>a.ko>t&&a.ko<=t+40&&!a.revived&&close(a)).sort((a,b)=>a.ko-b.ko||a.uid-b.uid)[0];
    if(down){
-    revive(down);u.spent=true;u.next=t+reload[id];effect('aid',u,down,'✚');
+    revive(down);u.defibAt=t+200;u.next=t+reload[id];effect('aid',u,down,'✚');
     note('Медик поднял бойца · Ряд '+(down.r+1),side);return
    }
   }
@@ -5407,13 +5495,22 @@ function duelEngine(seed,practice=false){
    const g=s.gates[side][r];
    if(!g||!s.lifts[side][r])return 'Лифт разрушен';
    if(t<g.ready)return 'Лифт восстанавливается';
-   const group=s.objects.filter(v=>v.r===r&&v.side===side&&fighter(v)&&(v.hp>0||v.ko>t));
-   if(!group.length)return 'В этом ряду нет рейдеров';
+   const group=crew(side,r);
+   if(!group.length)return 'На своей половине ряда нет рейдеров';
    if(apply){
-    g.open=t+100;g.close=t+400;g.ready=g.close+600;
-    for(const v of group){v.trip=g.close;v.wrap=0;v.order=17}
+    g.open=t+100;g.close=g.open+Math.max(...group.map(v=>runTicks(v,side)));g.ready=g.close+600;
+    for(const v of group)board(v,side);
     note('Вызван лифт · Ряд '+(r+1),side);note('Враг вызывает лифт · Ряд '+(r+1),1-side)
    }
+   return ''
+  }
+  if(id===31){
+   const door=1-side,g=s.gates[door][r];
+   if(!g||!s.lifts[door][r]||t>=g.close)return 'Чужой лифт закрыт';
+   const candidates=s.objects.filter(a=>a.side===side&&fighter(a)&&a.r===r&&a.hp>0&&
+    half(a.x,side)===door&&!evac(a)&&Math.max(g.open,t,a.stun||0)+runTicks(a,door)<=g.close);
+   if(!candidates.length)return 'Нет бойцов, которые успеют к чужому лифту';
+   if(apply){for(const a of candidates)board(a,door);note('К чужому лифту · '+candidates.length,side)}
    return ''
   }
   if(id===22){
@@ -5440,7 +5537,6 @@ function duelEngine(seed,practice=false){
   }else if(!u.hp)return 'Боец в нокауте';
   if(id>=16&&id<=18){
    if(evac(u))return 'Идёт эвакуация';
-   if(!mobile.includes(u.id))return 'ПВО удерживает позицию';
    if(apply)u.order=id;
    return ''
   }
@@ -5491,6 +5587,7 @@ function duelEngine(seed,practice=false){
     if(p.taker!==v.side){p.taker=v.side;p.count=0}
     if(++p.count>=50){
      p.owner=v.side;p.count=p.paid=p.away=0;p.taker=-1;v.flags++;
+     if(s.points.filter(a=>a.owner===v.side).length>=3)s.feats[v.side].three=true;
      note('Точка '+(r+1)+' захвачена',v.side)
     }
    }else{p.taker=-1;p.count=0}
@@ -5522,7 +5619,7 @@ function duelEngine(seed,practice=false){
   u.destination=u.x+u.face*Math.min(Math.abs(d),pace)
  }
  function check(side,id,r,c,ref){
-  if(id>=15&&id<=25||id===29||id===30)return command(side,id,r,c,ref);
+  if(id>=15&&id<=25||id===29||id===30||id===31)return command(side,id,r,c,ref);
   if(!Number.isInteger(r)||!Number.isInteger(c)||c<0||c>4||r<0||r>4||!Number.isInteger(id)||id<0||id>28)return 'Выбери клетку в синей зоне';
   const here=s.objects.find(u=>u.side===side&&u.r===r&&u.hp>0&&Math.abs(u.x-xFor(side,c))<=500);
   if(id===14)return here?'':'Здесь нет твоих бойцов';
@@ -5534,7 +5631,7 @@ function duelEngine(seed,practice=false){
  function play(side,id,r,c,ref){
   const err=check(side,id,r,c,ref);
   if(err){note(err,side);return false}
-  if(id>=15&&id<=25||id===29||id===30){command(side,id,r,c,ref,true);return true}
+  if(id>=15&&id<=25||id===29||id===30||id===31){command(side,id,r,c,ref,true);return true}
   const x=xFor(side,c);
   if(id===14){
    const u=s.objects.find(u=>u.side===side&&u.r===r&&u.hp>0&&Math.abs(u.x-x)<=500);
@@ -5588,7 +5685,7 @@ function duelEngine(seed,practice=false){
   const side=1;
   for(const u of s.objects)if(u.side===1&&fighter(u)){
    if(u.ko>s.t&&u.id!==1)command(1,21,u.r,0,u.uid,true);
-   if(mobile.includes(u.id)&&u.hp>0&&!evac(u))u.order=Math.abs(u.x-6500)<480&&s.points[u.r].owner!==1?17:16
+   if(mobile.includes(u.id)&&!aa.includes(u.id)&&u.hp>0&&!evac(u))u.order=Math.abs(u.x-6500)<480&&s.points[u.r].owner!==1?17:16
   }
   for(const v of s.reserve[1])if(v.ready<=s.t)for(let r=0;r<5;r++)if(!command(1,22,r,4,v.uid,true))return;
   if(s.t>600&&rnd(6)===0){
@@ -5608,7 +5705,7 @@ function duelEngine(seed,practice=false){
    if(id===2&&rnd(4)||id===3&&rnd(5))continue;
    for(let i=0;i<5;i++){
     const lane=[0,12].includes(id)?(i+r)%5:r,col=[0,12,11].includes(id)?Math.floor(farms.length/5)%3:4-i;
-    if(!check(side,id,lane,col)){play(side,id,lane,col);if(mobile.includes(id))s.objects.at(-1).order=16;return}
+    if(!check(side,id,lane,col)){play(side,id,lane,col);if(mobile.includes(id)&&!aa.includes(id))s.objects.at(-1).order=16;return}
    }
   }
  }
@@ -5642,11 +5739,11 @@ function duelEngine(seed,practice=false){
    if(u.stun>t)continue;
    if(fighter(u)){
     if(evac(u)){
-     u.face=-dir;
-     if(t>=s.gates[side][r].open){
-      const door=side?13000:0;
+     u.face=u.exitSide?1:-1;
+     if(t>=s.gates[u.exitSide][r].open){
+      const door=u.exitSide*13000;
       if(Math.abs(x-door)<135)actions.push(()=>{if(u.hp>0&&evac(u))extract(u)});
-      else move(u,door,id===9?102:72)
+      else move(u,door,runSpeed(u))
      }
      continue
     }
@@ -5685,8 +5782,10 @@ function duelEngine(seed,practice=false){
     if(!hostile(a))continue;
     const dx=(a.x-x)*dir,d=Math.abs(dx);
     if(airDef){
-     // Prefer the incoming member of a mirrored pair at equal distance.
-     if(a.arc&&(!a.hidden||d<=1000&&Math.abs(a.r-r)<=1)&&(a.fly||a.id===1)&&(d<dist||d===dist&&a.dir===-dir)){v=a;dist=d}
+     if(!a.arc||(!a.fly&&a.id!==1)||a.hidden&&(d>1000||Math.abs(a.r-r)>1))continue;
+     if(a.fly&&half(a.x,a.dir>0?1:0)!==half(x,side))continue;
+     // Prioritise the local Rocketeer over low flying drones.
+     if(!v||a.fly&&!v.fly||a.fly===v.fly&&(d<dist||d===dist&&a.dir===-dir)){v=a;dist=d}
      continue
     }
     if(a.fly||a.r!==r||a.hidden&&d>1000)continue;
@@ -5697,8 +5796,9 @@ function duelEngine(seed,practice=false){
    if(airDef){
     if(v){u.target=v.uid;u.face=Math.sign(v.x-x)||dir;
      if(t>=u.next){actions.push(()=>attack(u,v,power(u)));u.next=t+reload[id]}
+     continue
     }
-    continue
+    if(u.order!==16||alive.some(a=>hostile(a)&&!a.fly&&a.r===r&&(a.x-x)*dir>=-330&&(a.x-x)*dir<=680))continue
    }
    let walk=dir;
    if(lure&&(signal<=reach||arc||u.order===16)){
@@ -5710,7 +5810,7 @@ function duelEngine(seed,practice=false){
    }
    const base=dir===1?1:0,edge=base*13000;
    const atGate=Math.abs(x-edge)<Math.min(arc?1130:1000,reach);
-   if(!v&&!lure&&atGate&&s.lifts[base][r])v={base,r,x:edge,side:base};
+   if(!airDef&&!v&&!lure&&atGate&&s.lifts[base][r])v={base,r,x:edge,side:base};
    if(v)u.target=v.uid;
    u.face=v?Math.sign(v.x-x)||dir:walk;
    if(v&&!helper&&t>=u.next){
@@ -5749,7 +5849,7 @@ function duelEngine(seed,practice=false){
   const [a,b]=s.hp;
   if(!a||!b||t>=6000&&a!==b||t>=7200)s.result=a===b?'draw':a>b?'0':'1'
  }
- return Object.assign(s,{step,cost,check,waves,fighter,trooper,evac,power,range})
+ return Object.assign(s,{step,cost,check,waves,fighter,trooper,evac,power,range,crew,runTicks,half})
 }
 
 const stella=(()=>{
@@ -5762,10 +5862,10 @@ const stella=(()=>{
  timer=0,lastOk=0,base=0,epoch=0,busy=false,request=null,error='',hint='',until=0,practice=false,lastSound=0,cache=null,front=null;
  const duelArt90={...unitArt,26:31,27:32,28:33};
  const item90={19:['Бинты',50,36,'+40% за 3 с · Урон прерывает перевязку'],20:['Аптечка',100,37,'+80% сразу · Перезарядка 20 с'],21:['Оживить',150,35,'Дефибриллятор · Один раз на бойца'],29:['Дым',75,34,'6 с укрытия для всех в зоне · Перезарядка 18 с'],30:['ЭМИ',100,38,'Оглушает всех в зоне на 4 с · Перезарядка 25 с']};
- const labels=['+25 каждые 10 с · Первые два по 50, дальше по 75','Нажми на бойца для приказа · 2,5 клетки','Преграждает путь · 650 здоровья','Неуязвима для стрельбы · Через 4 с наносит 800 при контакте','Замедляет на 35% на 3 с · 2,25 клетки','Атакует двойными очередями','Через 1 с · 420 урона ВСЕМ в зоне 3 × 3, включая своих','До 3 целей · 100%, 60%, 30% урона','Отвлекает бойцов и ARC в своём ряду на 3 клетки','Живучий боец ближнего боя','Поджигает на 4 секунды','ПВО · Осы и Ракетчик на любой линии','+50 каждые 10 с','Усиленная ПВО · Осы и Ракетчик','Убрать своего бойца или постройку без возврата'];
+ const labels=['+25 каждые 10 с · Первые два по 50, дальше по 75','Нажми на бойца для приказа · 5 клеток','Преграждает путь · 650 здоровья','Неуязвима для стрельбы · Через 4 с наносит 800 при контакте','Замедляет на 35% на 3 с · 4,5 клетки','Двойные очереди · 4 клетки','Через 1 с · 420 урона ВСЕМ в зоне 3 × 3, включая своих','До 3 целей · 6 клеток','Отвлекает бойцов и ARC в своём ряду на 3 клетки','Живучий боец ближнего боя','Поджигает на 4 секунды · 3,6 клетки','ПВО · Ракетчики на половине бойца, Осы по всей карте','+50 каждые 10 с','Усиленная ПВО · Ракетчики на половине бойца, Осы по всей карте','Убрать своего бойца или постройку без возврата'];
  labels[29]='Дым скрывает рейдеров и ARC от дальних выстрелов';
  labels[30]='ЭМИ оглушает рейдеров и ARC, включая своих';
- labels[26]='Лечит союзников рядом · Один раз бесплатно поднимает бойца';
+ labels[26]='Лечит рядом · Бесплатное оживление каждые 20 с';
  labels[27]='Прикрывает бойцов сзади · Блокирует 35% урона от прямых выстрелов';
  labels[28]='Ремонтирует баррикады рядом и лифт своего ряда · +30 HP каждые 3 с';
  function info(str){hint=str;until=performance.now()+2400;if($('message80'))$('message80').textContent=str}
@@ -5776,7 +5876,7 @@ const stella=(()=>{
  }
  function open(){
   hidePanel();stopCalls();mode='stella';$('home').hidden=$('air').hidden=$('cover').hidden=$('dim').hidden=true;
-  root.hidden=false;document.title='ARC vs. RIDERS 9.0 — Стелла Монтис';syncTheme();lobby();
+  root.hidden=false;document.title='ARC vs. RIDERS 9.1 — Стелла Монтис';syncTheme();lobby();
   if(local.code&&local.secret)connect('sync')
  }
  function exit(){
@@ -5802,8 +5902,8 @@ const stella=(()=>{
  }
  function rules(){
   page('rules',tag('Памятка рейдера')+'<h2>Стелла Монтис</h2><div class="rules80">'+
-   '<p><b>Твоя база слева.</b> Выбери карточку и клетку в синей зоне. Новые рейдеры стоят на месте. Нажми на бойца, чтобы приказать ему наступать, стоять или отступать. «Отряд» отдаёт общий приказ. ПВО держит позицию. В каждом ряду свой лифт на 750 HP. Бойцы наносят ему половину урона. После прорыва они удерживают позицию. Потеря лифта не лишает тебя права ставить бойцов в этом ряду.</p>'+
-   '<p><b>Эвакуация.</b> Нажми на свой лифт слева. Рейдеры ряда ждут 10 с без стрельбы и бегут к выходу. Двери открыты 30 с, перезарядка 60 с. За каждый выход даётся звезда, максимум три. Через 15 с в резерве бойца можно бесплатно высадить с полным здоровьем на любой свой ряд. Звания действуют до конца дуэли.</p><p><b>Помощь.</b> Нажми на бойца. Бинты за 50 восстанавливают 40% за 3 с, попадание прерывает лечение. Аптечка за 100 сразу вернёт 80%. При нокауте за 5 с успей нажать «Оживить» за 150. Это вернёт 60% здоровья и защитит на 1,5 с. Один раз на бойца.</p><p><b>Поддержка.</b> Медик каждые 2,5 с лечит одного союзника на 24 HP и один раз за матч бесплатно поднимает бойца через секунду после нокаута. Щитоносец перехватывает прямые выстрелы спереди по бойцам в пределах 1,5 клетки за ним и гасит 35% урона. Взрывы и пробивающие атаки проходят через защиту. Инженер раз в 3 с возвращает 30 HP баррикаде рядом или уцелевшему лифту своего ряда. Для ремонта лифта ставь её в первые две колонки.</p><p><b>Гранаты.</b> Нажми на рейдера. Дым за 75 на 6 с скрывает рейдеров обеих сторон и ARC от прицельной стрельбы дальше одной клетки. ЭМИ за 100 на 4 с оглушает все машины и бойцов в зоне, включая своих. Выбери клетку в пределах 3,5 клетки, затем подтверди бросок. Область действия обеих гранат 3 × 3. Перезарядка дыма 18 с, ЭМИ 25 с, аптечки 20 с.</p><p><b>Контроль центра.</b> Остановись на центральном шлюзе на 5 с. Точка даёт 10 монет каждые 10 с и остаётся твоей ещё 15 с после ухода. Когда на ней враг или наземная машина, захват и доход приостанавливаются.</p><p><b>Экономика.</b> На старте 200 монет, затем по 25 каждые 5 секунд. Плюшкин даёт 25, Мажор — 50 каждые 10 секунд. Сбор автоматический. Первые два Плюшкина стоят по 50, следующие по 75. Лимита на петухов нет.</p>'+
+   '<p><b>Твоя база слева.</b> Выбери карточку и клетку в синей зоне. Новые рейдеры стоят на месте. Нажми на бойца, чтобы приказать ему наступать, стоять или отступать. «Отряд» отдаёт общий приказ. ПВО тоже двигается по приказу. Взломщик и Уравнитель в первую очередь бьют Ракетчика на своей текущей половине поля по любой дорожке. Перейдя центр, они защищают другую половину. По Осам могут стрелять через всю карту. В каждом ряду свой лифт на 750 HP. Бойцы наносят ему половину урона. После прорыва они удерживают позицию. Потеря лифта не лишает тебя права ставить бойцов в этом ряду.</p>'+
+   '<p><b>Эвакуация.</b> Нажми на свой лифт слева. Рейдеры на своей половине ряда ждут 10 с и бегут к лифту. Время открытия зависит от самого долгого пути. ЭМИ может помешать успеть. Перезарядка 60 с. На чужой половине нажми на вызванный соперником лифт справа и выбери «К чужому лифту». Побегут только те, кто успевает. Время открытия чужого лифта не продлевается. За каждый выход даётся звезда, максимум три. Через 15 с в резерве бойца можно бесплатно высадить с полным здоровьем на любой свой ряд. Звания действуют до конца дуэли.</p><p><b>Помощь.</b> Нажми на бойца. Бинты за 50 восстанавливают 40% за 3 с, попадание прерывает лечение. Аптечка за 100 сразу вернёт 80%. При нокауте за 5 с успей нажать «Оживить» за 150. Это вернёт 60% здоровья и защитит на 1,5 с. Один раз на бойца.</p><p><b>Поддержка.</b> Медик каждые 2,5 с лечит одного союзника на 24 HP и автоматически поднимает союзника через секунду после нокаута, если заряд готов. Дальность помощи 1,5 клетки в своём и соседних рядах. Разряд восстанавливается 20 с. За это время медик продолжает лечить. Повторно оживить того же бойца нельзя. Щитоносец перехватывает прямые выстрелы спереди по бойцам в пределах 1,5 клетки за ним и гасит 35% урона. Взрывы и пробивающие атаки проходят через защиту. Инженер раз в 3 с возвращает 30 HP баррикаде рядом или уцелевшему лифту своего ряда. Для ремонта лифта ставь её в первые две колонки.</p><p><b>Гранаты.</b> Нажми на рейдера. Дым за 75 на 6 с скрывает рейдеров обеих сторон и ARC от прицельной стрельбы дальше одной клетки. ЭМИ за 100 на 4 с оглушает все машины и бойцов в зоне, включая своих. Выбери клетку в пределах 3,5 клетки, затем подтверди бросок. Область действия обеих гранат 3 × 3. Перезарядка дыма 18 с, ЭМИ 25 с, аптечки 20 с.</p><p><b>Контроль центра.</b> Остановись на центральном шлюзе на 5 с. Точка даёт 10 монет каждые 10 с и остаётся твоей ещё 15 с после ухода. Когда на ней враг или наземная машина, захват и доход приостанавливаются.</p><p><b>Экономика.</b> На старте 200 монет, затем по 25 каждые 5 секунд. Плюшкин даёт 25, Мажор — 50 каждые 10 секунд. Сбор автоматический. Первые два Плюшкина стоят по 50, следующие по 75. Лимита на петухов нет.</p>'+
    '<p><b>Центральный сектор.</b> Через 30 секунд из шлюза выйдут две одинаковые машины, по одной на каждую сторону. Следующие пары появятся через 30–45 секунд. Рейдеры могут развернуться к ARC и на чужой половине. Последний удар приносит монеты. Против Ракетчика нужна ПВО.</p><p><b>Награды за ARC.</b> '+[0,1,2,7,3,5,6].map(i=>enemies[i][0]+' +'+stellaBounty[i]).join(' · ')+'.</p>'+
    '<p><b>Ловушки.</b> Приманка на 325 HP отвлекает бойцов и ARC в радиусе трёх клеток своего ряда. Мину нельзя расстрелять. Она взводится 4 секунды. Дедлайн через секунду наносит 420 урона в квадрате 3 × 3 обеим командам, постройкам и всем ARC, включая воздушных. Лифты защищены от взрыва.</p><p><b>Победа.</b> Разрушь все пять лифтов соперника или сохрани больше суммарных HP за 10 минут. В последние две минуты основного времени доход удваивается. При равном счёте — до двух минут до первого преимущества, затем ничья.</p>'+
    '<p><b>Связь.</b> Сетевую дуэль нельзя поставить на паузу. После разрыва вернись в этот режим в том же браузере за 35 секунд. Выход во время игры означает поражение. Тренировка не влияет на рейтинг.</p></div>'+btn('lobby','К дуэлям','sun'),true)
@@ -5854,13 +5954,13 @@ const stella=(()=>{
   if(!action)request=null;
   busy=true;
   try{
-   const d=await rpc73('arc_duel80',{secret:local.secret,op,arg:{code:room?.code,offset,...args,rules:90}});
+   const d=await rpc73('arc_duel80',{secret:local.secret,op,arg:{code:room?.code,offset,...args,rules:91}});
    if(id!==epoch)return;
    if(d.error){
     if(d.error==='closed'||d.error==='version'){delete local.code;saveLocal()}
     if(view!=='lobby')lobby();info(reasons[d.error]||'Не удалось войти.');return
    }
-   if(d.rules!==90){lobby();info("Сервер ещё не обновлён. Доступна тренировка.");return}
+   if(d.rules!==91){lobby();info("Сервер ещё не обновлён. Доступна тренировка.");return}
    if(!d.code||!Array.isArray(d.log))throw Error('invalid reply');
    const now=performance.now();latency90=Math.round(now-begin);lastOk=now;error='';me80=d.side;room=d;
    if(local.code!==d.code){local.code=d.code;saveLocal()}
@@ -5907,11 +6007,13 @@ const stella=(()=>{
   thumbnails();setHud()
  }
  function finish80(result,reason){
+  const awards=practice?[]:duelAwards91(sim,me80,result);
   view='end';clearTimeout(timer);epoch++;busy=false;pending=null;
   const title=result==='draw'?'Ничья':result==='cancel'?'Бой отменён':result===String(me80)?'Победа':'Поражение';
   const why=({leave:'Один из игроков сдался.',offline:'Соединение потеряно.',conflict:'Итоги разошлись. Рейтинг не изменён.',expired:'Срок матча истёк.'})[reason]||'';
   overlay(tag(practice?'Тренировка':'Стелла Монтис · PvP')+'<h2>'+title+'</h2>'+sub(why||'Бой завершён · '+fmt(sim.t/10))+
    '<div class="duelstats80"><span>HP лифтов · '+sim.hp[me80]+' / '+sim.hp[1-me80]+'</span><span>ARC · '+sim.kills[me80]+'</span></div>'+
+   (awards.length?'<div class="won91">'+awards.map(i=>'✦ '+badges[i][0]).join(' · ')+'</div>':'')+
    (practice?sub('Тренировка не влияет на рейтинг.'):sub('Твой рейтинг PvP · '+room.rating))+
    (practice?btn('practice','Ещё тренировка','sun'):btn('again','Реванш','sun')+btn('top','Рейтинг PvP'))+btn('lobby','К дуэлям'));
   fx(result===String(me80)?'win':'loss')
@@ -5947,26 +6049,31 @@ const stella=(()=>{
    key+=bag.map(u=>u.uid).join('-');
    content='<div class="list90">'+(bag.map(u=>btn('land'+u.uid,face(u)+'<span>'+grade(u)+'<small id="ready90'+u.uid+'"></small></span>')).join('')||'Резерв пуст. Нажми на свой лифт слева, чтобы вызвать эвакуацию.')+'</div>'
   }else if(kind==='squad'){
-   content='<div class="brief90"><b>Весь отряд</b><small>Все наземные рейдеры</small></div>'+control(23,'Общее наступление','sun')+control(24,'Всем стоять')
-  }else if(kind==='gate'){
-   const gate=sim.gates[me80][id],hp=sim.lifts[me80][id];
-   const group=sim.objects.filter(u=>me(u)&&sim.fighter(u)&&u.r===id);
-   line1='Лифт 0'+(id+1)+' · '+hp+' HP';
-   line2=!hp?'Лифт разрушен':seconds(gate.open)?'До открытия '+seconds(gate.open)+' с':seconds(gate.close)?'Открыт ещё '+seconds(gate.close)+' с':seconds(gate.ready)?'Восстановление '+seconds(gate.ready)+' с':'Рейдеров в ряду · '+group.length;
-   content='<canvas id="liftPreview90" width="210" height="219" style="height:8cqw;width:7.67cqw"></canvas><div class="brief90"><b id="top90"></b><small id="sub90"></small></div><div class="brief90">10 с ожидания · 30 с на выход<small>+1 звезда за выход · максимум 3</small></div>'+control(15,'Вызвать лифт','sun')
+   content='<div class="brief90"><b>Весь отряд</b><small>Все рейдеры, включая ПВО</small></div>'+control(23,'Общее наступление','sun')+control(24,'Всем стоять')
+  }else if(kind==='gate'||kind==='enemyGate'){
+   const enemy=kind==='enemyGate',owner=enemy?1-me80:me80;
+   const gate=sim.gates[owner][id],hp=sim.lifts[owner][id];
+   const group=sim.crew(me80,id);
+   const duration=Math.max(0,...group.map(u=>sim.runTicks(u,owner)));
+   const details=enemy?'Выход на стороне врага':'Ожидание 10 с · Выход '+(duration?(duration/10).toLocaleString('ru-RU')+' с':'—');
+   key+=':'+details;
+   line1=(enemy?'Чужой лифт 0':'Лифт 0')+(id+1)+' · '+hp+' HP';
+   line2=!hp?'Лифт разрушен':seconds(gate.open)?'До открытия '+seconds(gate.open)+' с':seconds(gate.close)?'Открыт ещё '+seconds(gate.close)+' с':seconds(gate.ready)?'Восстановление '+seconds(gate.ready)+' с':enemy?'Соперник не вызывал лифт':'На своей половине · '+group.length;
+   content='<canvas id="liftPreview90" width="210" height="219" style="height:8cqw;width:7.67cqw"></canvas><div class="brief90"><b id="top90"></b><small id="sub90"></small></div><div class="brief90">'+details+'<small>+1 звезда за выход · максимум 3</small></div>'+(enemy?control(31,'К чужому лифту','sun'):control(15,'Вызвать лифт','sun'))
   }else{
    const u=sim.trooper(me80,id);if(!u)return close90();
    const ko=u.ko>sim.t,air=sim.range[u.id]>13000,trip=sim.evac(u);
    key+=':'+ko+':'+air+':'+!!trip;
    desc=u.stun>sim.t&&!ko?'ЭМИ · '+seconds(u.stun)+' с':ko?'Нокаут · '+((u.ko-sim.t)/10).toFixed(1)+' с':trip?'Эвакуация':u.wrap>sim.t?'Перевязка · '+seconds(u.wrap)+' с':u.order===18?'Отходит':u.order===16?'Наступает':'На позиции';
    line1=u.hp+' / '+u.max+' HP · '+desc;
-   line2=(u.id===26?'Лечение +':u.id===28?'Ремонт +':'Урон ')+sim.power(u)+' · '+(air?'ПВО':sim.range[u.id]/1000+' кл.')+(u.id===26?(u.spent?' · Разряд потрачен':' · Разряд готов'):' · Выходы '+u.runs);
+   line2=u.id===26?'Лечение +'+sim.power(u)+' · '+(u.defibAt>sim.t?'Разряд через '+seconds(u.defibAt)+' с':'Разряд готов'):
+    (u.id===28?'Ремонт +':'Урон ')+sim.power(u)+' · '+(air?'ПВО · '+(sim.half(u.x,me80)===me80?'Своя половина':'Чужая половина'):(sim.range[u.id]/1000).toLocaleString('ru-RU')+' кл. · Выходы '+u.runs);
    content=face(u)+'<div class="brief90">'+grade(u)+'<small id="top90"></small><small id="sub90"></small></div>'+
     '<div class="stats90">Рейдеры '+u.frags+'<br>ARC '+u.hunts+'<br>Точки '+u.flags+'</div>';
    key+=':'+u.frags+','+u.hunts+','+u.flags;
    if(ko)content+=item(21);
    else if(!trip){
-    if(!air)content+=control(16,'Вперёд')+control(17,'Стоять')+control(18,'Назад');
+    content+=control(16,'Вперёд')+control(17,'Стоять')+control(18,'Назад');
     content+=item(19)+item(20)+item(29)+item(30)+control(25,'Убрать','danger')
    }
   }
@@ -5987,7 +6094,7 @@ const stella=(()=>{
     const [title,price,,tip]=item90[cmd];b.title=tip;
     setText(b.lastElementChild,title+' '+(left?left+' с':price))
    }
-   b.classList.toggle('low90',!!sim.check(me80,cmd,kind==='gate'?id:u?.r||0,cmd>=29?-1:0,id))
+   b.classList.toggle('low90',!!sim.check(me80,cmd,(kind==='gate'||kind==='enemyGate')?id:u?.r||0,cmd===29||cmd===30?-1:0,id))
   }
  }
  function issue90(id,r,c,ref=0){
@@ -6011,6 +6118,7 @@ const stella=(()=>{
    aim90=p;panel90();until=0;if(err)info(err);return
   }
   if(p.c<0)return focusPanel('gate',p.r);
+  if(p.c>=13)return focusPanel('enemyGate',p.r);
   if(pick80>=0)return issue90(pick80,p.r,p.c,deploy90);
   const group=sim.objects.filter(u=>me(u)&&sim.fighter(u)&&u.r===p.r&&Math.abs(X80(u.x)-p.x)<53).sort((a,b)=>Number(!!b.ko)-Number(!!a.ko)||Math.abs(X80(a.x)-p.x)-Math.abs(X80(b.x)-p.x));
   if(group.length){
@@ -6045,7 +6153,7 @@ const stella=(()=>{
  async function again90(){
   const id=epoch,button=ui.querySelector('[data-duel=again]');button.disabled=true;setText(button,'Ждём соперника…');
   try{
-   const d=await rpc73('arc_duel80',{secret:local.secret,op:'again',arg:{code:room.code,rules:90}});
+   const d=await rpc73('arc_duel80',{secret:local.secret,op:'again',arg:{code:room.code,rules:91}});
    if(epoch!==id)return;
    if(d.code){clearRoom();local.code=d.code;saveLocal();send('sync',{code:d.code});return}
    if(d.wait){timer=setTimeout(again90,1500);return}
@@ -6065,7 +6173,7 @@ const stella=(()=>{
    close90();focus90={kind:'aim',id};pick80=cmd;deploy90=id;until=0;setHud();return
   }
   if(a.startsWith('cmd')&&focus90){
-   const {kind,id}=focus90;return issue90(+a.slice(3),kind==='gate'?id:sim.trooper(me80,id)?.r||0,0,id)
+   const {kind,id}=focus90;return issue90(+a.slice(3),(kind==='gate'||kind==='enemyGate')?id:sim.trooper(me80,id)?.r||0,0,id)
   }
   if(a==='exit')return exit();
   if(a==='lobby')return lobby();
@@ -6380,9 +6488,10 @@ const stella=(()=>{
    g.restore();
   }
   const preview=$('liftPreview90');
-  if(preview&&focus90?.kind==='gate'){
+  if(preview&&['gate','enemyGate'].includes(focus90?.kind)){
+   const other=focus90.kind==='enemyGate',owner=other?1-me80:me80;
    const pc=preview.getContext('2d');pc.setTransform(3,0,0,3,0,0);pc.clearRect(0,0,70,73);
-   drawLift90(pc,sim.gates[me80][focus90.id],ft,sim.lifts[me80][focus90.id],0,true)
+   drawLift90(pc,sim.gates[owner][focus90.id],ft,sim.lifts[owner][focus90.id],other,true)
   }
   for(const w of sim.waves){
    const d=w.at-ft;if(d>50||d< -13)continue;
@@ -6400,7 +6509,10 @@ const stella=(()=>{
     const top=Math.max(107,y-148),left=Math.max(70,x-dist);
     rect(g,left,top,Math.min(1370,x+dist)-left,Math.min(602,y+148)-top,id===26?'#4effac34':'#ffc04835');
     if(id===28&&x<=220)rect(g,0,y-48,68,96,'#ffc04855')
-   }else if(dist>1300)rect(g,70,107,1300,495,'#ffc85213');
+   }else if(dist>1300){
+    const left=x<=720?70:720;
+    rect(g,left,107,650,495,'#ffc85224');rect(g,719,107,2,495,'#ffc852a0')
+   }
    else{
     rect(g,l,y-47,end-l,94,'#ffc04835');rect(g,l,y+43,end-l,3,'#ffce62');
     rect(g,end-2,y-46,3,91,'#ffce62')
@@ -6492,7 +6604,8 @@ const stella=(()=>{
      rect(g,x-26,y+21,52,22,'#091522e3');text80(g,'★'.repeat(u.rank),x,y+31,17,shade);
      for(let j=0;j<u.rank;j++)line(g,x-30,y+1+j*6,x-22,y+4+j*6,shade,3)
     }
-    const badge=sim.evac(u)?'↙':u.wrap>t?'+':u.order===18?'‹':u.order===16?'›':'▪';
+    if(id===26) {const x0=x+33;oval(g,x0,y-29,12,11,'#051821e8');text80(g,u.defibAt>t?seconds(u.defibAt):'+',x0,y-29,15,u.defibAt>t?'#ffca71':'#6bffc2')}
+    const badge=sim.evac(u)?(u.exitSide===me80?'↙':'↘'):u.wrap>t?'+':u.order===18?'‹':u.order===16?'›':'▪';
     rect(g,x-42,y-39,19,20,'#091522ed');text80(g,badge,x-33,y-30,23,sim.evac(u)?'#ffda64':color)
    }
    const w=arc&&[5,6].includes(id)?85:54;
